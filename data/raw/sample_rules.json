@@ -1,0 +1,123 @@
+[
+  {
+    "rule_name": "Email Validation",
+    "rule_text": "Email addresses must be in valid format and contain @ symbol. The domain must be a valid domain name.",
+    "applicable_versions": ["v1", "v2"],
+    "mand_ind": "Y",
+    "phy_data_type": "VARCHAR",
+    "response": {
+      "sql": "SELECT * FROM users WHERE email IS NOT NULL AND email LIKE '%@%' AND email REGEXP '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'"
+    },
+    "valid_values": null,
+    "mand_cond": "email_required = true",
+    "category": "Validation",
+    "priority": "High",
+    "tags": ["email", "validation", "user"]
+  },
+  {
+    "rule_name": "Phone Number Format",
+    "rule_text": "Phone numbers must be in format XXX-XXX-XXXX or (XXX) XXX-XXXX. Only digits, dashes, parentheses, and spaces are allowed.",
+    "applicable_versions": ["v1", "v2", "v3"],
+    "mand_ind": "Y",
+    "phy_data_type": "VARCHAR",
+    "response": {
+      "sql": "SELECT * FROM contacts WHERE phone_number REGEXP '^[0-9]{3}[- ]?[0-9]{3}[- ]?[0-9]{4}$|^\\([0-9]{3}\\) [0-9]{3}-[0-9]{4}$'"
+    },
+    "valid_values": null,
+    "mand_cond": "phone_required = true",
+    "category": "Validation",
+    "priority": "Medium",
+    "tags": ["phone", "validation", "contact"]
+  },
+  {
+    "rule_name": "Age Range Validation",
+    "rule_text": "Age must be between 18 and 120 years. Only positive integers are allowed.",
+    "applicable_versions": ["v1", "v2"],
+    "mand_ind": "Y",
+    "phy_data_type": "INTEGER",
+    "response": {
+      "sql": "SELECT * FROM users WHERE age >= 18 AND age <= 120 AND age IS NOT NULL"
+    },
+    "valid_values": null,
+    "mand_cond": "age_required = true",
+    "category": "Validation",
+    "priority": "High",
+    "tags": ["age", "validation", "user"]
+  },
+  {
+    "rule_name": "Status Values",
+    "rule_text": "Status field must be one of the predefined valid values: Active, Inactive, Pending, Suspended.",
+    "applicable_versions": ["v1", "v2", "v3"],
+    "mand_ind": "Y",
+    "phy_data_type": "VARCHAR",
+    "response": {
+      "sql": "SELECT * FROM accounts WHERE status IN ('Active', 'Inactive', 'Pending', 'Suspended')"
+    },
+    "valid_values": ["Active", "Inactive", "Pending", "Suspended"],
+    "mand_cond": null,
+    "category": "Data Integrity",
+    "priority": "High",
+    "tags": ["status", "enum", "account"]
+  },
+  {
+    "rule_name": "Transaction Amount Limit",
+    "rule_text": "Transaction amounts must be positive numbers and cannot exceed $10,000 per transaction. Negative amounts are not allowed.",
+    "applicable_versions": ["v2", "v3"],
+    "mand_ind": "Y",
+    "phy_data_type": "DECIMAL",
+    "response": {
+      "sql": "SELECT * FROM transactions WHERE amount > 0 AND amount <= 10000 AND amount IS NOT NULL"
+    },
+    "valid_values": null,
+    "mand_cond": "transaction_type != 'refund'",
+    "category": "Business Logic",
+    "priority": "Critical",
+    "tags": ["transaction", "amount", "limit"]
+  },
+  {
+    "rule_name": "Date Range Validation",
+    "rule_text": "Start date must be before or equal to end date. Both dates must be valid date formats (YYYY-MM-DD).",
+    "applicable_versions": ["v1", "v2", "v3"],
+    "mand_ind": "Y",
+    "phy_data_type": "DATE",
+    "response": {
+      "sql": "SELECT * FROM events WHERE start_date <= end_date AND start_date IS NOT NULL AND end_date IS NOT NULL"
+    },
+    "valid_values": null,
+    "mand_cond": null,
+    "category": "Validation",
+    "priority": "Medium",
+    "tags": ["date", "validation", "range"]
+  },
+  {
+    "rule_name": "Password Strength",
+    "rule_text": "Passwords must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
+    "applicable_versions": ["v2", "v3"],
+    "mand_ind": "Y",
+    "phy_data_type": "VARCHAR",
+    "response": {
+      "sql": "SELECT * FROM users WHERE LENGTH(password) >= 8 AND password REGEXP '[A-Z]' AND password REGEXP '[a-z]' AND password REGEXP '[0-9]' AND password REGEXP '[^A-Za-z0-9]'"
+    },
+    "valid_values": null,
+    "mand_cond": "password_required = true",
+    "category": "Security",
+    "priority": "Critical",
+    "tags": ["password", "security", "validation"]
+  },
+  {
+    "rule_name": "Credit Score Range",
+    "rule_text": "Credit scores must be between 300 and 850. Only integer values are accepted.",
+    "applicable_versions": ["v1", "v2"],
+    "mand_ind": "N",
+    "phy_data_type": "INTEGER",
+    "response": {
+      "sql": "SELECT * FROM credit_profiles WHERE credit_score >= 300 AND credit_score <= 850"
+    },
+    "valid_values": null,
+    "mand_cond": null,
+    "category": "Business Logic",
+    "priority": "Medium",
+    "tags": ["credit", "score", "financial"]
+  }
+]
+
